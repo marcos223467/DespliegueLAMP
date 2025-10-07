@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Conseguido!</title>
+</head>
+<style>
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+        background-color: #333333;
+    }
+    h1
+    {
+        font-size: 60px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        animation: cambiacolor 8s infinite forwards;
+    }
+
+    @keyframes cambiacolor {
+        0%{
+            color: white;
+        }
+        10%{
+            color: red;
+        }
+        20%{
+            color: rgb(255, 140, 0);
+        }
+        30%{
+            color: rgb(255, 238, 0);
+        }
+        40%{
+            color: rgb(0, 255, 4);
+        }
+        50%{
+            color: rgb(0, 183, 255);
+        }
+        60%{
+            color: rgb(144, 0, 255);
+        }
+        70%{
+            color: rgb(200, 0, 255);
+        }
+        80%{
+            color: rgb(255, 0, 153);
+        }
+        90%{
+            color: rgb(255, 0, 0);
+        }
+        100%{
+            color: white;
+        }
+    }
+</style>
+<body>
+    <h1>¡Buen trabajo, lo has conseguido!</h1>
+    <img id="imagen" width="600" src="" alt="">
+
+    <script>
+        const imagenes =[
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzhocDh2YnR2MTU5cmh5MjR4a3MzZmV6Nnl4YTZvcmM1Zm1kNHR1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/oizDx5SiY3Y5Ftqyl2/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDJxOXZ6bGFxYmNvdzMzbzZoMHl6d3Y5M2Vjb3l1eXZjazZpbTIzdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pZ2U9WUs4AZa/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExejJkcGEzMWJ1Y3RoYzBsaW13aHlod2o0aXkwenQyNmdydWNnNXBzYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DXmHUqfA8YKqs/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpxY2Zob2N6bTY2d2thdGU2b2czdzlndDZ4M2pyOHNzZ2dta3k5ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kKK4atYX6v82y1UDS9/giphy.gif",
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5oanBrOTBjbXFkM3I3ZjRhc2w4b3lrZnUzNmZveDJqN2I3YW5zbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0MYt5jPR6QX5pnqM/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnhrbnJpZzhkYjBpMWJhbm4xZ2swMG9tOXVqcDR2cmxoeGQ1dnVzZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KYElw07kzDspaBOwf9/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXNsNm1zcGFrNTR3aHlhdnhidjJ0ejZuODBlcDlpOGkxdXZ5c2diNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1PMVNNKVIL8Ig/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExam90YjFneHdvYjhvYWI2ZmhudG5qYXFyYjM4ZmR3MXRncHM2Z3V3NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/artj92V8o75VPL7AeQ/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnNyemIwbXpkaWZoYTJxM2ZobnAwMjFiMnBqYXBna21tcmMxMjF5OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/doPrWYzSG1Vao/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTl1dzZtanFrdThrMnFmMmVpNHFxczU4eTNseHh5dmVienF1bTVpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xT8qAY7e9If38xkrIY/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTl1dzZtanFrdThrMnFmMmVpNHFxczU4eTNseHh5dmVienF1bTVpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/opDRL3H2A9iLNuvbOv/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnZ0YjdsZXB1c3RrcmVzY2tsZXk0NzFlbG81dTdnc2RhODhsb2R2bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yCjr0U8WCOQM0/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTl1dzZtanFrdThrMnFmMmVpNHFxczU4eTNseHh5dmVienF1bTVpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ktU8kAKsyIauRSOoZs/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTl1dzZtanFrdThrMnFmMmVpNHFxczU4eTNseHh5dmVienF1bTVpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YTbZzCkRQCEJa/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTl1dzZtanFrdThrMnFmMmVpNHFxczU4eTNseHh5dmVienF1bTVpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/6nuiJjOOQBBn2/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTl1dzZtanFrdThrMnFmMmVpNHFxczU4eTNseHh5dmVienF1bTVpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Ov09jGgEThFKpxZ9eC/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bDVlNWNuZ3N4aGx0dmpmNmg4bmRzMThiYmh3NXlqcGpvYWJkMGdxbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/35HTaxVJWzp2QOShct/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bDVlNWNuZ3N4aGx0dmpmNmg4bmRzMThiYmh3NXlqcGpvYWJkMGdxbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7abldj0b3rxrZUxW/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bDVlNWNuZ3N4aGx0dmpmNmg4bmRzMThiYmh3NXlqcGpvYWJkMGdxbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YJ5OlVLZ2QNl6/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bDVlNWNuZ3N4aGx0dmpmNmg4bmRzMThiYmh3NXlqcGpvYWJkMGdxbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/yZaiNB8rIoJlm/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OGI5b2syZmRmcTQ2cHU0NDRvaXlrMGw3YWhzd3UzNGdlMHV1a2hxdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/9LXNvkZPYZ1QuH6ws2/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OGI5b2syZmRmcTQ2cHU0NDRvaXlrMGw3YWhzd3UzNGdlMHV1a2hxdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/RDbZGZ3O0UmL6/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3OGI5b2syZmRmcTQ2cHU0NDRvaXlrMGw3YWhzd3UzNGdlMHV1a2hxdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Mde8aXEQBgf6mhDQqn/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Y3Nyb3FlMHd4eHk5YndybWtsdTd3MXR4cW5zdmtvc20zN2JmMDdmZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/itDBteCsTFSVO/giphy.gif",
+            "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dHZkN2lxdGltNWtiZWh2a3czaW43aWkzcm8wa2JlaWl0cG00dG50eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QlvPwCTw59B2E/giphy.gif"
+        ]
+        const IMG = document.getElementById("imagen");
+        IMG.src = imagenes[Math.ceil(Math.random() * imagenes.length - 1)];
+    </script>
+</body>
+</html>
